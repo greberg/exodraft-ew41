@@ -34,6 +34,25 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
+  # The default LIGHT power save makes the ESP32 drop off Home Assistant now and then
+  power_save_mode: none
+
+# Diagnostics: tell a Wi-Fi drop (uptime keeps counting) from a reboot (uptime resets)
+debug:
+  update_interval: never
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: Last reset reason
+
+sensor:
+  - platform: uptime
+    name: Uptime
+    update_interval: 60s
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
 
 packages:
   exodraft:
